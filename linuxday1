@@ -1,10 +1,57 @@
-To accommodate the backup agent tool's specifications, the system admin team at xFusionCorp Industries requires the creation of a user with a non-interactive shell. Here's your task:
+Create a User with a Non-Interactive Shell on App Server 2
+
+Objective
 Create a user named javed with a non-interactive shell on App Server 2.
 
-first of all we check the number of shells install or register with our environmnet
-cat /etc/shells 
-#Output In my case:
-thor@jump-host ~$ cat /etc/shells
+Step 1: Connect to App Server 2
+
+If you are on the jump host or another server, connect to App Server 2 using SSH:
+
+ssh <username>@<app_server2_hostname>
+
+Example:
+
+ssh steve@stapp02
+
+Step 2: Check if the nologin shell exists
+
+Before assigning the shell, verify that the nologin executable exists.
+
+which nologin
+
+or
+
+ls -l /usr/sbin/nologin
+
+Note: On some Linux distributions, the path may be /sbin/nologin.
+
+Step 3: Create the user
+sudo useradd -s /usr/sbin/nologin javed
+
+If your system uses /sbin/nologin, use:
+
+sudo useradd -s /sbin/nologin javed
+
+Step 4: Verify
+
+Verify that the user was created with the correct login shell:
+
+grep '^javed:' /etc/passwd
+
+Example output:
+
+javed:x:1002:1002::/home/javed:/usr/sbin/nologin
+
+The last field (/usr/sbin/nologin) confirms that the user has a non-interactive shell.
+
+Optional: List Available Login Shells
+
+To view the valid login shells configured on the system:
+
+cat /etc/shells
+
+Example output:
+
 /bin/sh
 /bin/bash
 /usr/bin/sh
@@ -12,17 +59,4 @@ thor@jump-host ~$ cat /etc/shells
 /usr/bin/tmux
 /bin/tmux
 
-now i have to check does nologin file exist in my environment or not 
-
-cat /usr/sbin/nologin    #if exist then
-
-#Now i have to Create a user named javed with a non-interactive shell on App Server 2.
-
-now let say i am in server1 to go to server 2 i have to ssh:
-
-ssh username_Appserver2@hostname_Appserver2
-
-sudo useradd -s /usr/sbin/nologin javed 
-
-to verify run:
-grep /etc/password javed
+This file lists the valid login shells available on the system. It is not required for this task, but it is useful for understanding which shells are installed and allowed.
