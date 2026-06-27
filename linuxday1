@@ -1,0 +1,28 @@
+To accommodate the backup agent tool's specifications, the system admin team at xFusionCorp Industries requires the creation of a user with a non-interactive shell. Here's your task:
+Create a user named javed with a non-interactive shell on App Server 2.
+
+first of all we check the number of shells install or register with our environmnet
+cat /etc/shells 
+#Output In my case:
+thor@jump-host ~$ cat /etc/shells
+/bin/sh
+/bin/bash
+/usr/bin/sh
+/usr/bin/bash
+/usr/bin/tmux
+/bin/tmux
+
+now i have to check does nologin file exist in my environment or not 
+
+cat /usr/sbin/nologin    #if exist then
+
+#Now i have to Create a user named javed with a non-interactive shell on App Server 2.
+
+now let say i am in server1 to go to server 2 i have to ssh:
+
+ssh username_Appserver2@hostname_Appserver2
+
+sudo useradd -s /usr/sbin/nologin javed 
+
+to verify run:
+grep /etc/password javed
